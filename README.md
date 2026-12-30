@@ -1,38 +1,35 @@
-# create-svelte
+# athoscy
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+Website for K.E. ATHO Ltd, a Byzantine church embroidery workshop in Nicosia, Cyprus. Live at [athoscy.vercel.app](https://athoscy.vercel.app).
 
-## Creating a project
+Built with SvelteKit 2, Tailwind CSS, and Skeleton UI, deployed on Vercel.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Structure
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+- Multilingual routes in Greek (`/`), English (`/en`), and Russian (`/ru`)
+- Sections for company history (`/atho-ke-ltd`), exhibition catalog and item galleries (`/ekthesi`, `/ekthesi/[slug]`), video (`/video`), and contact (`/contact`)
+- Product catalog pulled from a published Google Sheets XLSX workbook via `/api/data` using SheetJS (`xlsx`), with in-memory and CDN caching
 
-# create a new project in my-app
-npm create svelte@latest my-app
-```
+## Development
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Requires Node.js 24 and pnpm.
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev
 ```
 
-## Building
-
-To create a production version of your app:
+Build and preview:
 
 ```bash
-npm run build
+pnpm build
+pnpm preview
 ```
 
-You can preview the production build with `npm run preview`.
+Type-check and tests:
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+```bash
+pnpm check
+pnpm test:unit
+pnpm test
+```
